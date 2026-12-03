@@ -1,976 +1,1273 @@
 
 /* =========================================
-   PROJECT LELO | MISSION 25
-   STYLE SHEET
-   Visual identity: Digital surrealism
-========================================= */
+   PROJECT LELO — 25: A SOUL IN SOUND
+   Main stylesheet
+   ========================================= */
 
-
-/* =========================================
-   01. ROOT VARIABLES
-========================================= */
+/* 01. COLOUR PALETTE */
 
 :root {
-  --bg-primary: #090d12;
-  --bg-secondary: #0e141b;
-  --bg-panel: #111a22;
-  --bg-panel-light: #17232d;
+    --black: #090909;
+    --black-soft: #11100e;
+    --black-light: #191714;
 
-  --accent: #b5f36d;
-  --accent-soft: #8fcf53;
-  --accent-glow: rgba(181, 243, 109, 0.18);
+    --cream: #eee3d0;
+    --cream-muted: #bdb19d;
 
-  --text-primary: #edf2ed;
-  --text-secondary: #a0aaa8;
-  --text-muted: #687570;
+    --gold: #c5a36b;
+    --gold-light: #dfc38e;
 
-  --border: rgba(181, 243, 109, 0.15);
-  --border-neutral: rgba(255, 255, 255, 0.09);
+    --terracotta: #a96145;
+    --rust: #713d30;
 
-  --danger: #ff6b6b;
-  --warning: #f6c85f;
-  --success: #7ee787;
-
-  --font-main: "Inter", "Segoe UI", sans-serif;
-  --font-mono: "Consolas", "Courier New", monospace;
-
-  --radius-small: 6px;
-  --radius-medium: 12px;
-  --radius-large: 20px;
-
-  --transition: 0.3s ease;
+    --line: rgba(197, 163, 107, 0.22);
+    --soft-line: rgba(238, 227, 208, 0.09);
 }
 
 
-/* =========================================
-   02. GLOBAL RESET
-========================================= */
+/* 02. RESET AND GLOBAL STYLES */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
 }
 
 body {
-  min-height: 100vh;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-main);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* Subtle technical grid */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -2;
-
-  background-image:
-    linear-gradient(
-      rgba(181, 243, 109, 0.025) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(181, 243, 109, 0.025) 1px,
-      transparent 1px
-    );
-
-  background-size: 48px 48px;
-
-  mask-image: linear-gradient(
-    to bottom,
-    black,
-    transparent 90%
-  );
-}
-
-/* Ambient background lighting */
-
-body::after {
-  content: "";
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  top: -250px;
-  right: -180px;
-
-  background: radial-gradient(
-    circle,
-    rgba(83, 135, 73, 0.12),
-    transparent 70%
-  );
-
-  pointer-events: none;
-  z-index: -1;
+    background: var(--black);
+    color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 
 button,
-input {
-  font: inherit;
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 button {
-  cursor: pointer;
+    font: inherit;
 }
 
-button:focus-visible,
-input:focus-visible,
-.objective-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+a {
+    color: inherit;
 }
 
-[hidden] {
-  display: none !important;
+::selection {
+    background: var(--gold);
+    color: var(--black);
 }
 
 
-/* =========================================
-   03. MAIN APPLICATION
-========================================= */
+/* 03. ATMOSPHERIC TEXTURE */
 
-.app {
-  width: min(1100px, 92%);
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 55px 0 80px;
-  position: relative;
-}
-
-.screen {
-  width: 100%;
-  position: relative;
-  animation: screenEnter 0.7s ease both;
-}
-
-@keyframes screenEnter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* =========================================
-   04. WINDOW HEADER
-========================================= */
-
-.window-header {
-  min-height: 43px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  padding: 0 16px;
-
-  background: #121920;
-  border: 1px solid var(--border-neutral);
-  border-bottom: none;
-
-  border-radius: var(--radius-medium)
-    var(--radius-medium) 0 0;
-}
-
-.window-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.window-dot.red {
-  background: #ff625a;
-}
-
-.window-dot.yellow {
-  background: #ffbd44;
-}
-
-.window-dot.green {
-  background: #00ca4e;
-}
-
-.window-title {
-  margin-left: 9px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.5px;
-}
-
-
-/* =========================================
-   05. BOOT SCREEN
-========================================= */
-
-#boot-screen {
-  max-width: 780px;
-  margin: 35px auto;
-}
-
-.boot-content {
-  position: relative;
-  overflow: hidden;
-
-  padding: clamp(28px, 6vw, 65px);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(21, 32, 40, 0.98),
-      rgba(10, 16, 22, 0.98)
-    );
-
-  border: 1px solid var(--border-neutral);
-  border-top: 1px solid var(--border);
-  border-radius: 0 0 var(--radius-medium)
-    var(--radius-medium);
-
-  box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.35),
-    inset 0 1px rgba(255, 255, 255, 0.025);
-}
-
-/* Decorative abstract circle */
-
-.boot-content::before {
-  content: "";
-  position: absolute;
-
-  width: 270px;
-  height: 270px;
-
-  top: 70px;
-  right: -125px;
-
-  border: 1px solid rgba(181, 243, 109, 0.12);
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 0 25px rgba(181, 243, 109, 0.018),
-    0 0 0 55px rgba(181, 243, 109, 0.012);
-
-  pointer-events: none;
-}
-
-.boot-content::after {
-  content: "25";
-  position: absolute;
-
-  right: 35px;
-  top: 125px;
-
-  color: rgba(181, 243, 109, 0.035);
-  font-size: clamp(100px, 18vw, 180px);
-  font-weight: 800;
-  line-height: 1;
-
-  pointer-events: none;
-}
-
-.terminal-label,
-.eyebrow,
-.subtitle,
-.intro-copy,
-.boot-content h1,
-.terminal-output,
-.initialization-form,
-.boot-meta,
-.small-note {
-  position: relative;
-  z-index: 1;
-}
-
-.terminal-label {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.eyebrow {
-  margin-top: 55px;
-  margin-bottom: 13px;
-
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.boot-content h1 {
-  font-size: clamp(42px, 8vw, 78px);
-  font-weight: 800;
-  letter-spacing: -4px;
-  line-height: 1.05;
-}
-
-.boot-content h1 span {
-  color: var(--accent);
-  text-shadow: 0 0 35px var(--accent-glow);
-}
-
-.subtitle {
-  margin-top: 16px;
-
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 1.5px;
-}
-
-.intro-copy {
-  max-width: 440px;
-  margin-top: 27px;
-
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-
-/* =========================================
-   06. TERMINAL OUTPUT
-========================================= */
-
-.terminal-output {
-  margin-top: 38px;
-  padding: 20px 22px;
-
-  background: rgba(0, 0, 0, 0.35);
-
-  border: 1px solid var(--border-neutral);
-  border-left: 2px solid var(--accent);
-
-  border-radius: var(--radius-small);
-
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.terminal-output .terminal-label {
-  margin-bottom: 13px;
-  font-size: 10px;
-}
-
-.terminal-output p:not(.terminal-label) {
-  color: var(--text-secondary);
-  line-height: 1.9;
-}
-
-.prompt {
-  color: var(--accent);
-  margin-right: 7px;
-}
-
-.typing-cursor {
-  color: var(--accent);
-  animation: blink 1s steps(2, start) infinite;
-}
-
-@keyframes blink {
-  to {
-    visibility: hidden;
-  }
-}
-
-/* Newly inserted terminal lines */
-
-.terminal-output .terminal-line {
-  opacity: 0;
-  animation: terminalLineIn 0.4s ease forwards;
-}
-
-@keyframes terminalLineIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* =========================================
-   07. INITIALIZATION FORM
-========================================= */
-
-.initialization-form {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-
-  margin-top: 30px;
-}
-
-.initialization-form label {
-  margin-top: 8px;
-
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.5px;
-}
-
-.initialization-form input {
-  width: 100%;
-  min-height: 50px;
-
-  padding: 13px 16px;
-
-  color: var(--text-primary);
-  background: rgba(0, 0, 0, 0.3);
-
-  border: 1px solid var(--border-neutral);
-  border-radius: var(--radius-small);
-
-  font-family: var(--font-mono);
-  font-size: 13px;
-
-  transition: var(--transition);
-}
-
-.initialization-form input::placeholder {
-  color: #56615f;
-}
-
-.initialization-form input:hover {
-  border-color: rgba(181, 243, 109, 0.3);
-}
-
-.initialization-form input:focus {
-  outline: none;
-  border-color: var(--accent);
-
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-
-/* =========================================
-   08. BUTTONS
-========================================= */
-
-.primary-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-
-  min-height: 50px;
-  margin-top: 17px;
-  padding: 13px 23px;
-
-  color: #10170c;
-  background: var(--accent);
-
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-small);
-
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-
-  transition: var(--transition);
-}
-
-.primary-button:hover:not(:disabled) {
-  background: #d0ff94;
-  transform: translateY(-3px);
-
-  box-shadow:
-    0 8px 25px rgba(181, 243, 109, 0.18);
-}
-
-.primary-button:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.primary-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.primary-button span {
-  font-size: 17px;
-}
-
-
-/* =========================================
-   09. BOOT METADATA
-========================================= */
-
-.boot-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-
-  margin-top: 28px;
-  padding-top: 18px;
-
-  border-top: 1px solid var(--border-neutral);
-}
-
-.boot-meta span {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.5px;
-}
-
-.small-note {
-  margin-top: 35px;
-
-  color: var(--text-muted);
-  font-size: 11px;
-  text-align: center;
-}
-
-
-/* =========================================
-   10. MISSION DASHBOARD
-========================================= */
-
-#mission-screen {
-  margin-top: 35px;
-}
-
-#mission-screen > *:not(.window-header) {
-  border-right: 1px solid var(--border-neutral);
-  border-left: 1px solid var(--border-neutral);
-}
-
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 30px;
-
-  padding: 45px;
-
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border);
-}
-
-.dashboard-title {
-  margin-top: 13px;
-
-  font-size: clamp(32px, 6vw, 55px);
-  font-weight: 750;
-  letter-spacing: -2px;
-}
-
-.dashboard-title span {
-  color: var(--accent);
-}
-
-.dashboard-subtitle {
-  margin-top: 8px;
-
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.version-card {
-  min-width: 135px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  padding: 18px;
-
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
-}
-
-.version-label,
-.version-status {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-.version-card strong {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 29px;
-}
-
-.version-status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.status-indicator {
-  width: 7px;
-  height: 7px;
-
-  background: var(--success);
-  border-radius: 50%;
-
-  box-shadow: 0 0 9px var(--success);
-}
-
-
-/* =========================================
-   11. PROGRESS TRACKER
-========================================= */
-
-.mission-nav {
-  padding: 25px 45px;
-
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-neutral);
-}
-
-.mission-nav-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-
-  margin-bottom: 12px;
-}
-
-.mission-nav-top p {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-#progress-text {
-  color: var(--accent);
-}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.045;
 
-.progress-track {
-  width: 100%;
-  height: 5px;
+    background-image:
+        url("https://www.transparenttextures.com/patterns/noise.png");
 
-  overflow: hidden;
-
-  background: #263039;
-  border-radius: 20px;
-}
-
-.progress-bar {
-  width: 0%;
-  height: 100%;
-
-  background: var(--accent);
-  border-radius: 20px;
-
-  box-shadow: 0 0 12px var(--accent-glow);
-
-  transition: width 0.6s ease;
-}
-
-
-/* =========================================
-   12. OBJECTIVE GRID
-========================================= */
-
-.objective-list {
-  padding: 35px 45px;
-
-  background: var(--bg-primary);
-  border-top: 1px solid var(--border-neutral);
-}
-
-.objective-heading {
-  margin-bottom: 20px;
-
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.objective-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.objective-item {
-  min-height: 105px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 17px;
-
-  background: var(--bg-panel);
-  border: 1px solid var(--border-neutral);
-  border-radius: var(--radius-medium);
-
-  cursor: pointer;
-
-  transition: var(--transition);
-}
-
-.objective-item:hover {
-  background: var(--bg-panel-light);
-  border-color: var(--accent);
-  transform: translateY(-4px);
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
-
-.objective-number {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.objective-name {
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-
-/* =========================================
-   13. ACTIVE MISSION CONTENT
-========================================= */
-
-.mission-content {
-  min-height: 330px;
-  padding: 45px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(19, 30, 38, 0.98),
-      rgba(10, 15, 21, 0.98)
-    );
-
-  border-top: 1px solid var(--border-neutral);
-}
-
-.mission-content h2 {
-  margin-top: 18px;
-
-  font-size: clamp(25px, 4vw, 38px);
-  letter-spacing: -1px;
-}
-
-.mission-content > p:not(.terminal-label) {
-  max-width: 600px;
-  margin-top: 15px;
-
-  color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-
-/* =========================================
-   14. STATUS BAR
-========================================= */
-
-.status-bar {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-
-  padding: 16px 25px;
-
-  background: #080c10;
-  border-top: 1px solid var(--border-neutral);
-  border-bottom: 1px solid var(--border-neutral);
-
-  border-radius: 0 0 var(--radius-medium)
-    var(--radius-medium);
-}
-
-.status-bar span {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 1px;
+    background-repeat: repeat;
 }
-
-
-/* =========================================
-   15. CONFETTI LAYER
-========================================= */
-
-#confetti-container {
-  position: fixed;
-  inset: 0;
 
-  overflow: hidden;
-  pointer-events: none;
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 49;
 
-  z-index: 1000;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 45%,
+            rgba(0, 0, 0, 0.35) 100%
+        );
 }
-
-
-/* =========================================
-   16. RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 760px) {
-
-  .app {
-    width: 94%;
-    padding-top: 25px;
-  }
-
-  #boot-screen {
-    margin-top: 15px;
-  }
-
-  .boot-content {
-    padding: 30px 23px;
-  }
-
-  .boot-content h1 {
-    letter-spacing: -2px;
-  }
-
-  .boot-content::before {
-    width: 180px;
-    height: 180px;
-    right: -100px;
-  }
 
-  .boot-content::after {
-    right: 15px;
-    top: 145px;
-  }
 
-  .dashboard-header {
-    flex-direction: column;
-    padding: 30px 23px;
-  }
+/* 04. HEADER */
 
-  .version-card {
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    flex-direction: row;
+    z-index: 10;
+
+    display: flex;
     align-items: center;
     justify-content: space-between;
-  }
 
-  .mission-nav,
-  .objective-list,
-  .mission-content {
-    padding: 25px 23px;
-  }
-
-  .objective-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-
-@media (max-width: 460px) {
-
-  .app {
-    width: 95%;
-  }
-
-  .window-header {
-    padding: 0 11px;
-  }
-
-  .window-title {
-    font-size: 9px;
-  }
-
-  .boot-content {
-    padding: 27px 18px;
-  }
-
-  .eyebrow {
-    margin-top: 38px;
-  }
-
-  .boot-content h1 {
-    font-size: 42px;
-  }
-
-  .intro-copy {
-    font-size: 13px;
-  }
-
-  .terminal-output {
-    padding: 16px 13px;
+    padding: 25px 7%;
+    font-family: monospace;
     font-size: 10px;
-  }
+    letter-spacing: 2px;
+}
 
-  .boot-meta {
-    gap: 10px;
-  }
+.brand {
+    text-decoration: none;
+    color: var(--gold);
+    transition: color 0.3s ease;
+}
 
-  .boot-meta span {
-    font-size: 8px;
-  }
+.brand:hover {
+    color: var(--gold-light);
+}
 
-  .dashboard-title {
-    font-size: 35px;
-  }
+.header-meta {
+    display: flex;
+    gap: 12px;
+    color: var(--cream-muted);
+}
 
-  .objective-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .objective-item {
-    min-height: 75px;
-  }
-
-  .mission-nav-top p {
-    font-size: 9px;
-  }
-
-  .status-bar {
-    padding: 14px;
-  }
-
-  .status-bar span {
-    font-size: 8px;
-  }
+.header-divider {
+    color: var(--terracotta);
 }
 
 
-/* =========================================
-   17. ACCESSIBILITY
-========================================= */
+/* 05. SHARED TYPOGRAPHY */
+
+.eyebrow {
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 25px;
+}
+
+.gold-line {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto;
+}
+
+.section {
+    padding: 100px 22px;
+}
+
+.section-inner {
+    max-width: 950px;
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 6vw, 52px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.section-heading h2 em {
+    color: var(--gold);
+    font-weight: normal;
+}
+
+.section-heading p {
+    color: var(--cream-muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+
+/* 06. HERO */
+
+.hero {
+    min-height: 100svh;
+    padding: 110px 22px 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(169, 95, 67, 0.13),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 15% 85%,
+            rgba(197, 163, 107, 0.06),
+            transparent 45%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: heroReveal 1.3s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 11vw, 112px);
+    line-height: 0.98;
+    font-weight: normal;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.68em;
+    font-style: italic;
+    letter-spacing: -2px;
+    margin-top: 18px;
+}
+
+.hero-description {
+    color: var(--cream-muted);
+    margin-top: 32px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.outline-button {
+    display: inline-block;
+    margin-top: 35px;
+
+    background: transparent;
+    border: 1px solid rgba(197, 163, 107, 0.5);
+
+    color: var(--cream);
+    padding: 14px 25px;
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    text-decoration: none;
+    transition: all 0.35s ease;
+}
+
+.outline-button span {
+    color: var(--gold);
+    margin-left: 10px;
+}
+
+.outline-button:hover {
+    background: var(--gold);
+    color: var(--black);
+    transform: translateY(-3px);
+}
+
+.outline-button:hover span {
+    color: var(--black);
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 35px;
+
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: #756b5c;
+}
+
+
+/* 07. HERO ABSTRACT ART */
+
+.hero-art {
+    position: absolute;
+    width: min(90vw, 550px);
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(197, 163, 107, 0.10);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+    width: 100%;
+    height: 100%;
+}
+
+.orbit-two {
+    width: 75%;
+    height: 75%;
+    border-style: dashed;
+    animation: slowRotate 45s linear infinite;
+}
+
+.orbit-three {
+    width: 48%;
+    height: 48%;
+    border-color: rgba(169, 95, 67, 0.17);
+}
+
+
+/* 08. ARCHIVE SECTION */
+
+.archive-section {
+    padding-top: 120px;
+    padding-bottom: 110px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(120, 78, 43, 0.09),
+            transparent 65%
+        );
+}
+
+.archive-instruction {
+    text-align: center;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #827666;
+    margin-top: 10px;
+}
+
+
+/* 09. VINYL STAGE */
+
+.vinyl-stage {
+    width: min(88vw, 480px);
+    aspect-ratio: 1;
+    margin: 75px auto 45px;
+    position: relative;
+}
+
+.vinyl-orbit {
+    position: absolute;
+    border: 1px solid rgba(197, 163, 107, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-outer {
+    inset: 0;
+}
+
+.orbit-inner {
+    inset: 13%;
+    border-style: dashed;
+    border-color: rgba(197, 163, 107, 0.12);
+}
+
+
+/* 10. CENTRAL ARTWORK */
+
+.center-art {
+    position: absolute;
+    inset: 31%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #e3c28c 0%,
+            #b57450 19%,
+            #784434 35%,
+            #35252a 60%,
+            #100f10 85%
+        );
+
+    box-shadow:
+        0 0 40px rgba(169, 95, 67, 0.15),
+        inset 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.center-art::before {
+    content: "";
+    position: absolute;
+    inset: 11%;
+
+    border: 1px solid rgba(238, 227, 208, 0.45);
+    border-radius: 50%;
+}
+
+.center-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-radial-gradient(
+            circle at center,
+            transparent 0,
+            transparent 7px,
+            rgba(238, 227, 208, 0.09) 8px,
+            transparent 9px
+        );
+
+    opacity: 0.5;
+}
+
+.center-art-sun {
+    position: absolute;
+    width: 58%;
+    height: 58%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #f0d49e,
+            #c28a5a 45%,
+            #8c4e3a 75%,
+            transparent 76%
+        );
+
+    box-shadow: 0 0 35px rgba(223, 195, 142, 0.18);
+}
+
+.center-art-roots {
+    position: absolute;
+    bottom: -3%;
+    width: 100%;
+    height: 48%;
+
+    background:
+        linear-gradient(
+            160deg,
+            transparent 44%,
+            rgba(15, 12, 10, 0.8) 45%,
+            transparent 47%
+        ),
+        linear-gradient(
+            200deg,
+            transparent 48%,
+            rgba(15, 12, 10, 0.8) 49%,
+            transparent 51%
+        );
+
+    opacity: 0.8;
+}
+
+.center-art-label {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: #fff0d3;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.center-art-label span {
+    font-family: monospace;
+    font-size: clamp(7px, 1.8vw, 10px);
+    letter-spacing: 3px;
+}
+
+.center-art-label strong {
+    font-size: clamp(21px, 5vw, 32px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.center-art-label small {
+    font-family: monospace;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+
+/* 11. VINYL RECORDS */
+
+.vinyl {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    border: 1px solid #39342c;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #161616 0px,
+            #242321 2px,
+            #101010 4px,
+            #1d1d1b 5px
+        );
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.65),
+        inset 0 0 8px rgba(255, 255, 255, 0.035);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--black);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    z-index: 2;
+}
+
+.vinyl::before {
+    content: "";
+    position: absolute;
+
+    width: 38%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            var(--gold-light),
+            var(--gold) 65%,
+            #795d37 100%
+        );
+
+    border: 3px solid #171614;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.35);
+}
+
+.vinyl::after {
+    content: "";
+    position: absolute;
+
+    width: 7%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    background: #15130f;
+
+    z-index: 4;
+}
+
+.vinyl:hover,
+.vinyl:focus-visible {
+    transform: scale(1.12) rotate(8deg);
+
+    box-shadow:
+        0 0 30px rgba(197, 163, 107, 0.22),
+        0 10px 25px rgba(0, 0, 0, 0.8);
+
+    z-index: 5;
+    outline: none;
+}
+
+.vinyl:active {
+    transform: scale(0.97);
+}
+
+.vinyl-label {
+    position: relative;
+    z-index: 3;
+
+    font-family: monospace;
+    font-size: clamp(6px, 1.7vw, 9px);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    text-align: center;
+
+    pointer-events: none;
+}
+
+.vinyl-label small {
+    display: block;
+    font-size: 0.8em;
+    letter-spacing: 0.2px;
+    margin-top: 2px;
+}
+
+
+/* 12. VINYL POSITIONS */
+
+.vinyl-a {
+    top: 0;
+    left: 39%;
+}
+
+.vinyl-b {
+    top: 20%;
+    right: 0;
+}
+
+.vinyl-c {
+    bottom: 20%;
+    right: 0;
+}
+
+.vinyl-d {
+    bottom: 0;
+    left: 39%;
+}
+
+.vinyl-e {
+    bottom: 20%;
+    left: 0;
+}
+
+.vinyl-f {
+    top: 20%;
+    left: 0;
+}
+
+
+/* 13. CHAPTER SECTIONS */
+
+.chapter {
+    display: none;
+
+    max-width: 760px;
+    margin: 20px auto 80px;
+    padding: 60px 35px;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(197, 163, 107, 0.035),
+            transparent
+        );
+
+    text-align: center;
+}
+
+.chapter.active {
+    display: block;
+    animation: chapterReveal 0.8s ease both;
+}
+
+.chapter-inner {
+    max-width: 600px;
+    margin: auto;
+}
+
+.chapter h2 {
+    font-size: clamp(34px, 7vw, 58px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 28px;
+}
+
+.chapter h2 em {
+    color: var(--gold);
+    font-weight: normal;
+}
+
+.chapter p {
+    font-size: 15px;
+    color: #c7bba8;
+    line-height: 2;
+    margin: 22px 0;
+}
+
+.chapter .poetic-text {
+    font-size: 21px;
+    line-height: 1.9;
+    color: var(--cream);
+    font-style: italic;
+    margin: 38px 0;
+}
+
+.chapter .citation {
+    color: var(--gold);
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.chapter .small-note {
+    font-size: 12px;
+    color: #8f8371;
+}
+
+.chapter-divider {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto;
+}
+
+
+/* 14. TRACKLIST */
+
+.tracklist {
+    margin: 40px 0;
+    border-top: 1px solid var(--line);
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 21px 8px;
+    border-bottom: 1px solid var(--line);
+
+    text-align: left;
+    transition: background 0.3s ease;
+}
+
+.track:hover {
+    background: rgba(197, 163, 107, 0.035);
+}
+
+.track-number {
+    color: var(--gold);
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.track-details {
+    flex: 1;
+}
+
+.track-details a {
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.track-details a:hover {
+    color: var(--gold);
+}
+
+.track-details small {
+    display: block;
+    color: #8f8371;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.track-open {
+    font-family: monospace;
+    font-size: 9px;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+
+/* 15. POETIC AND CULTURAL CARDS */
+
+.poetic-card {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px 25px;
+
+    border: 1px solid rgba(197, 163, 107, 0.18);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(169, 95, 67, 0.07),
+            rgba(197, 163, 107, 0.025)
+        );
+}
+
+.cultural-phrase {
+    font-size: 23px !important;
+    color: var(--gold-light) !important;
+    font-style: italic;
+}
+
+.translation {
+    color: #8f8371 !important;
+    font-size: 12px !important;
+    font-style: italic;
+}
+
+.scripture {
+    font-size: 19px !important;
+    line-height: 1.9 !important;
+    font-style: italic;
+    color: var(--cream) !important;
+}
+
+
+/* 16. MUSIC REFLECTION */
+
+.music-reflection {
+    padding: 35px 20px;
+    margin-top: 40px;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+
+    background: rgba(197, 163, 107, 0.025);
+}
+
+.music-reflection .poetic-text {
+    margin-bottom: 12px;
+}
+
+.highlight-text {
+    color: var(--gold-light) !important;
+    font-size: 24px !important;
+    font-style: italic;
+}
+
+
+/* 17. CHAPTER CLOSE BUTTON */
+
+.chapter-close {
+    margin-top: 35px;
+
+    background: transparent;
+    border: 1px solid #514633;
+
+    color: var(--cream-muted);
+    padding: 13px 22px;
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chapter-close:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+
+/* 18. FINAL SECTION */
+
+.final-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 140px 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(169, 95, 67, 0.10),
+            transparent 65%
+        );
+}
+
+.final-section h2 {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(40px, 8vw, 78px);
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.final-section h2 em {
+    color: var(--gold);
+    font-weight: normal;
+}
+
+.final-section > p:not(.eyebrow) {
+    position: relative;
+    z-index: 2;
+
+    max-width: 520px;
+    margin: 30px auto;
+
+    color: var(--cream-muted);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.final-section .final-highlight {
+    color: var(--gold-light) !important;
+    font-size: 26px !important;
+    font-style: italic;
+    margin-top: 45px !important;
+}
+
+.final-section .final-signature {
+    color: var(--terracotta) !important;
+    font-style: italic;
+    font-size: 16px !important;
+}
+
+
+/* 19. FINAL ART */
+
+.final-art {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 55px;
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.final-art::before,
+.final-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid rgba(197, 163, 107, 0.25);
+    border-radius: 50%;
+}
+
+.final-art::after {
+    inset: 15%;
+    border-style: dashed;
+    animation: slowRotate 50s linear infinite;
+}
+
+.final-sun {
+    width: 65%;
+    height: 65%;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #e4c38b,
+            #b87853 45%,
+            #713d30 80%
+        );
+
+    box-shadow: 0 0 45px rgba(197, 163, 107, 0.16);
+}
+
+
+/* 20. HIDDEN MESSAGE */
+
+.secret-trigger {
+    position: relative;
+    z-index: 2;
+
+    display: inline-block;
+    margin: 30px auto;
+
+    border: none;
+    background: transparent;
+
+    color: #716652;
+
+    font-family: monospace;
+    letter-spacing: 2px;
+    font-size: 10px;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.secret-trigger:hover {
+    color: var(--gold);
+}
+
+.secret-message {
+    display: none;
+
+    position: relative;
+    z-index: 2;
+
+    max-width: 500px;
+    margin: 25px auto;
+
+    color: var(--gold-light);
+    font-style: italic;
+    line-height: 2;
+}
+
+.secret-message.visible {
+    display: block;
+    animation: chapterReveal 1s ease both;
+}
+
+
+/* 21. FOOTER */
+
+.site-footer {
+    border-top: 1px solid rgba(197, 163, 107, 0.12);
+
+    padding: 45px 20px;
+    text-align: center;
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #837766;
+}
+
+.footer-subtitle {
+    margin-top: 10px;
+    color: #655c50;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.footer-signature {
+    margin-top: 18px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 35px;
+
+    text-decoration: none;
+    color: #766a57;
+
+    font-size: 9px;
+    transition: color 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: var(--gold);
+}
+
+
+/* 22. ANIMATIONS */
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes chapterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slowRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* 23. ACCESSIBILITY */
+
+.vinyl:focus-visible,
+.outline-button:focus-visible,
+.chapter-close:focus-visible,
+.secret-trigger:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 5px;
+}
 
 @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+
+/* 24. TABLET */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 22px 6%;
+    }
+
+    .hero {
+        min-height: 90svh;
+    }
+
+    .archive-section {
+        padding-top: 90px;
+    }
+
+    .chapter {
+        margin-left: 18px;
+        margin-right: 18px;
+        padding: 45px 25px;
+    }
+
+}
+
+
+/* 25. MOBILE */
+
+@media (max-width: 500px) {
+
+    .site-header {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-footer {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .archive-section {
+        padding: 85px 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .vinyl-stage {
+        width: 88vw;
+        margin-top: 60px;
+        margin-bottom: 35px;
+    }
+
+    .vinyl {
+        width: 22%;
+    }
+
+    .chapter {
+        padding: 45px 20px;
+    }
+
+    .chapter p {
+        font-size: 14px;
+    }
+
+    .chapter .poetic-text {
+        font-size: 19px;
+    }
+
+    .track {
+        padding: 17px 3px;
+    }
+
+    .track-details a {
+        font-size: 14px;
+    }
+
+    .final-section {
+        padding: 110px 20px;
+    }
+
+    .final-section > p:not(.eyebrow) {
+        font-size: 13px;
+    }
+
+    .final-art {
+        width: 135px;
+        height: 135px;
+    }
+
+}
+
+
+/* 26. SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .vinyl-label {
+        font-size: 5px;
+    }
+
+    .center-art-label strong {
+        font-size: 19px;
+    }
+
+    .center-art-label span {
+        font-size: 6px;
+    }
+
+    .center-art-label small {
+        font-size: 6px;
+    }
+
+    .chapter h2 {
+        font-size: 31px;
+    }
 
 }
