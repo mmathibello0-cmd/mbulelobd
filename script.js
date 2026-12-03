@@ -112,3 +112,123 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// ======================================
+// MUSIC PLAYER — CALLIGRAPHY BY SABA
+// ======================================
+
+const musicToggle = document.querySelector("#music-toggle");
+const musicIcon = document.querySelector("#music-icon");
+const youtubeContainer = document.querySelector("#youtube-player-container");
+
+const SONG_VIDEO_ID = "U_IEiTWaEtM";
+
+let youtubePlayer = null;
+let isPlaying = false;
+let playerReady = false;
+let playRequested = false;
+
+// Update the music button
+function updateMusicButton() {
+    if (!musicIcon || !musicToggle) return;
+
+    musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+
+    musicToggle.setAttribute(
+        "aria-label",
+        isPlaying ? "Pause music" : "Play music"
+    );
+}
+
+// Create the YouTube player
+function createYouTubePlayer() {
+    if (!youtubeContainer || youtubePlayer) return;
+
+    youtubePlayer = new YT.Player("youtube-player", {
+        width: "200",
+        height: "113",
+        videoId: SONG_VIDEO_ID,
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            rel: 0,
+            enablejsapi: 1
+        },
+
+        events: {
+            onReady: (event) => {
+                playerReady = true;
+
+                if (playRequested) {
+                    event.target.playVideo();
+                }
+            },
+
+            onStateChange: (event) => {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    isPlaying = true;
+                    playRequested = false;
+                    updateMusicButton();
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ) {
+                    isPlaying = false;
+                    updateMusicButton();
+                }
+            },
+
+            onError: () => {
+                isPlaying = false;
+                playRequested = false;
+                updateMusicButton();
+                console.error("The YouTube video could not be played.");
+            }
+        }
+    });
+}
+
+// Load YouTube's player API
+function loadYouTubeAPI() {
+    if (window.YT && window.YT.Player) {
+        createYouTubePlayer();
+        return;
+    }
+
+    if (!document.querySelector("#youtube-api")) {
+        const script = document.createElement("script");
+
+        script.id = "youtube-api";
+        script.src = "https://www.youtube.com/iframe_api";
+
+        document.head.appendChild(script);
+    }
+
+    window.onYouTubeIframeAPIReady = createYouTubePlayer;
+}
+
+// Play or pause music
+if (musicToggle) {
+    musicToggle.addEventListener("click", () => {
+        if (!playerReady || !youtubePlayer) {
+            playRequested = true;
+            loadYouTubeAPI();
+            return;
+        }
+
+        if (isPlaying) {
+            youtubePlayer.pauseVideo();
+        } else {
+            youtubePlayer.playVideo();
+        }
+    });
+}
+
+// Initialise the player
+updateMusicButton();
+loadYouTubeAPI();
+
