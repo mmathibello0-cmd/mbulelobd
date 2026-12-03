@@ -782,6 +782,8 @@
 </div>
 
 <!-- Music player -->
+
+<!-- Music player -->
 <div class="music-player">
     <div class="music-player-info">
         <span class="music-player-label">NOW PLAYING</span>
@@ -789,18 +791,12 @@
         <span>Saba</span>
     </div>
 
-    <button id="music-toggle" aria-label="Play music">
+    <button id="music-toggle" type="button" aria-label="Play music">
         <span id="music-icon">▶</span>
     </button>
 
     <div id="youtube-player-container">
-        <iframe
-            id="youtube-player"
-            src="https://www.youtube.com/embed/?enablejsapi=1&playsinline=1"
-            title="Calligraphy by Saba"
-            allow="autoplay; encrypted-media"
-            allowfullscreen>
-        </iframe>
+        <div id="youtube-player"></div>
     </div>
 </div>
 
