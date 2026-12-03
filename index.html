@@ -771,5 +771,39 @@
 
     </footer>
 
+<!-- Floating music notes -->
+<div class="music-notes" aria-hidden="true">
+    <span>♪</span>
+    <span>♫</span>
+    <span>♬</span>
+    <span>♪</span>
+    <span>♫</span>
+    <span>♩</span>
+</div>
+
+<!-- Music player -->
+<div class="music-player">
+    <div class="music-player-info">
+        <span class="music-player-label">NOW PLAYING</span>
+        <strong>Calligraphy</strong>
+        <span>Saba</span>
+    </div>
+
+    <button id="music-toggle" aria-label="Play music">
+        <span id="music-icon">▶</span>
+    </button>
+
+    <div id="youtube-player-container">
+        <iframe
+            id="youtube-player"
+            src="https://www.youtube.com/embed/?enablejsapi=1&playsinline=1"
+            title="Calligraphy by Saba"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+
 </body>
 </html>
